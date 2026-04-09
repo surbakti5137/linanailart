@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lina Nail Art</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg1:#ff6f9c;
+      --bg2:#8b0033;
+      --gold:#ffd700;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,0.82);
+      --card:rgba(255,255,255,0.10);
+      --card2:rgba(0,0,0,0.22);
+      --border:rgba(255,255,255,0.14);
+      --shadow:0 18px 50px rgba(0,0,0,0.20);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,215,0,0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.09), transparent 24%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .shell{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      backdrop-filter: blur(14px);
+      background:rgba(0,0,0,.42);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      transition:.25s ease;
+    }
+    .navbar.shrink{
+      padding:9px 18px;
+      background:rgba(0,0,0,.82);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:fit-content;
+    }
+    .brand-badge{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(145deg, rgba(255,215,0,.22), rgba(255,255,255,.08));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .brand h1{
+      margin:0;
+      font-family:'Playfair Display',serif;
+      font-size:1.2rem;
+      letter-spacing:.3px;
+      color:var(--gold);
+      line-height:1;
+    }
+    .brand small{
+      display:block;
+      margin-top:3px;
+      font-size:.77rem;
+      color:rgba(255,255,255,.76);
+    }
+
+    .menu-toggle{
+      display:none;
+      border:none;
+      width:44px;height:44px;
+      border-radius:14px;
+      cursor:pointer;
+      color:#fff;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .menu button{
+      position:relative;
+      border:none;
+      background:transparent;
+      color:#fff;
+      font-weight:600;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.22s ease;
+    }
+    .menu button::after{
+      content:'';
+      position:absolute;
+      left:14px; right:14px;
+      bottom:7px;
+      height:2px;
+      border-radius:999px;
+      background:var(--gold);
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:.25s ease;
+    }
+    .menu button:hover{
+      color:var(--gold);
+      background:rgba(255,255,255,.07);
+    }
+    .menu button:hover::after,
+    .menu button.active::after{transform:scaleX(1)}
+    .menu button.active{
+      color:var(--gold);
+      background:rgba(255,255,255,.07);
+    }
+
+    /* CONTENT */
+    .content{
+      width:min(1180px, calc(100% - 36px));
+      margin:0 auto;
+      padding:26px 0 34px;
+      flex:1;
+    }
+
+    .page{
+      display:none;
+      animation:fadeUp .34s ease both;
+    }
+    .page.active{display:block}
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(16px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    /* HERO */
+    .hero{
+      padding:58px 0 14px;
+      text-align:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);
+      color:rgba(255,255,255,.92);
+      font-size:.92rem;
+      margin-bottom:18px;
+    }
+    .hero h2{
+      margin:0;
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.2rem, 5.2vw, 4.4rem);
+      line-height:1.04;
+      background:linear-gradient(90deg, #ffd700, #fff, #ffd700);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 16px 35px rgba(0,0,0,.16);
+    }
+    .hero p{
+      max-width:780px;
+      margin:14px auto 0;
+      font-size:1.03rem;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .hero-actions{
+      margin-top:26px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:13px 20px;
+      border-radius:999px;
+      font-weight:800;
+      border:none;
+      cursor:pointer;
+      transition:.26s ease;
+      box-shadow:0 10px 28px rgba(0,0,0,.18);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:var(--gold);
+      color:#111;
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.11);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.16);
+    }
+
+    .stats{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:14px;
+    }
+    .stat{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px 16px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+      text-align:left;
+    }
+    .stat strong{
+      display:block;
+      font-size:1.35rem;
+      margin-bottom:4px;
+      color:#fffbe0;
+    }
+    .stat span{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* SECTION HEADER */
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin:12px 0 18px;
+    }
+    .section-head h3{
+      margin:0;
+      font-family:'Playfair Display',serif;
+      font-size:1.9rem;
+      padding-left:14px;
+      border-left:4px solid var(--gold);
+      line-height:1.1;
+    }
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:560px;
+      line-height:1.6;
+      text-align:right;
+    }
+
+    /* CARDS GRID */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+    }
+    .card{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      padding:16px 16px;
+      border-radius:18px;
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+      transition:.28s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      background:rgba(255,255,255,.13);
+    }
+    .left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+    }
+    .left i{
+      width:18px;
+      color:var(--gold);
+      text-align:center;
+    }
+    .price{
+      font-weight:800;
+      color:#fffbe0;
+      white-space:nowrap;
+    }
+    .card-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .mini-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:.22s ease;
+      white-space:nowrap;
+    }
+    .mini-btn:hover{transform:translateY(-1px)}
+    .mini-book{
+      background:var(--gold);
+      color:#111;
+    }
+    .mini-wa{
+      background:rgba(255,255,255,.11);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    /* PRICE PAGE EXTRA */
+    .filterbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:6px 0 18px;
+    }
+    .chip{
+      border:none;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.09);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.12);
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+    }
+    .chip.active, .chip:hover{
+      background:var(--gold);
+      color:#111;
+    }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      gap:12px;
+    }
+    .faq-item{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(8px);
+    }
+    .faq-q{
+      width:100%;
+      border:none;
+      background:transparent;
+      color:#fff;
+      font:inherit;
+      padding:16px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      cursor:pointer;
+      font-weight:700;
+      text-align:left;
+    }
+    .faq-q span{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .faq-q i:first-child{
+      color:var(--gold);
+    }
+    .faq-q .arrow{
+      transition:.25s ease;
+      opacity:.95;
+    }
+    .faq-item.open .arrow{
+      transform:rotate(180deg);
+    }
+    .faq-a{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .28s ease;
+      padding:0 16px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .faq-item.open .faq-a{
+      padding-bottom:16px;
+      max-height:240px;
+    }
+
+    /* CONTACT */
+    .contact-wrap{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:14px;
+    }
+    .contact-box{
+      padding:18px;
+      border-radius:22px;
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .contact-box h4{
+      margin:0 0 12px;
+      font-size:1.15rem;
+    }
+    .contact-list{
+      display:grid;
+      gap:10px;
+    }
+    .contact-card{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 14px;
+      border-radius:16px;
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+      transition:.2s ease;
+      cursor:pointer;
+    }
+    .contact-card:hover{
+      background:rgba(0,0,0,.28);
+      transform:translateY(-2px);
+    }
+    .contact-card .label{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+    }
+    .contact-card .label i{color:var(--gold)}
+    .contact-card .value{
+      color:rgba(255,255,255,.9);
+      text-align:right;
+      font-size:.95rem;
+    }
+
+    .map-preview{
+      height:100%;
+      min-height:280px;
+      border-radius:18px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.30)),
+        url('https://images.unsplash.com/photo-1529516548873-9ce57c8d0333?auto=format&fit=crop&w=1200&q=80') center/cover;
+      border:1px solid rgba(255,255,255,.14);
+      display:flex;
+      align-items:end;
+      padding:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .map-preview .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(0,0,0,.42);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      font-weight:700;
+    }
+
+    .footer{
+      text-align:center;
+      padding:22px 16px 34px;
+      color:rgba(255,255,255,.82);
+      font-size:.94rem;
+    }
+
+    @media (min-width: 1000px){
+      .hero{
+        padding-top:72px;
+      }
+    }
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+      .contact-wrap{grid-template-columns:1fr}
+      .section-head{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .section-head p{text-align:left}
+    }
+
+    @media (max-width: 768px){
+      .menu-toggle{display:inline-flex; align-items:center; justify-content:center}
+      .menu{
+        position:absolute;
+        top:66px;
+        left:18px;
+        right:18px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+        padding:14px;
+        border-radius:18px;
+        background:rgba(0,0,0,.88);
+        border:1px solid rgba(255,255,255,.10);
+        box-shadow:0 18px 44px rgba(0,0,0,.28);
+      }
+      .menu.show{display:flex}
+      .menu button{
+        width:100%;
+        text-align:left;
+        padding:12px 14px;
+      }
+      .card{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+      .card-actions{
+        width:100%;
+        justify-content:flex-start;
+      }
+      .price{
+        align-self:flex-end;
+      }
+      .hero{
+        padding-top:42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="navbar" id="navbar">
+      <div class="brand">
+        <div class="brand-badge"><i class="fa-solid fa-spa"></i></div>
+        <div>
+          <h1>Lina Nail</h1>
+          <small>Nail Art & Beauty</small>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="menu" id="menu">
+        <button class="nav-btn active" data-page="home">Home</button>
+        <button class="nav-btn" data-page="price">Price</button>
+        <button class="nav-btn" data-page="faq">FAQ</button>
+        <button class="nav-btn" data-page="contact">Contact</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- HOME -->
+      <section class="page active" id="home">
+        <div class="hero">
+          <div class="eyebrow"><i class="fa-solid fa-gem"></i> Pelayanan rapi, cantik, dan tahan lama</div>
+          <h2>💅 Lina Nail Art</h2>
+          <p>
+            Tampil lebih percaya diri dengan kuku yang bersih, elegan, dan stylish.
+            Pilih layanan favoritmu, cek harga, lihat pertanyaan yang sering ditanya, lalu booking langsung.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/6282185746962?text=Halo%20kak%2C%20saya%20mau%20booking%20nail%20art" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-whatsapp"></i> Booking Sekarang
+            </a>
+            <button class="btn btn-secondary nav-link" data-page="price">
+              <i class="fa-solid fa-tags"></i> Lihat Harga
+            </button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>18+</strong>
+              <span>Pilihan layanan nail art, extension, manicure, pedicure, dan remove.</span>
+            </div>
+            <div class="stat">
+              <strong>Fast</strong>
+              <span>Booking langsung via WhatsApp, cepat dan praktis.</span>
+            </div>
+            <div class="stat">
+              <strong>Rapi</strong>
+              <span>Tampilan profesional seperti website salon yang modern.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICE -->
+      <section class="page" id="price">
+        <div class="section-head">
+          <div>
+            <h3>Price List</h3>
+          </div>
+          <p>Pilih kategori layanan untuk melihat harga dengan tampilan yang lebih teratur dan mudah dibaca.</p>
+        </div>
+
+        <div class="filterbar" aria-label="Filter harga">
+          <button class="chip active" data-filter="all">Semua</button>
+          <button class="chip" data-filter="nail">Nail</button>
+          <button class="chip" data-filter="extension">Extension</button>
+          <button class="chip" data-filter="foot">Kaki</button>
+          <button class="chip" data-filter="care">Care</button>
+        </div>
+
+        <div class="grid" id="priceGrid">
+          <div class="card price-item" data-cat="nail">
+            <div class="left"><i class="fas fa-hand-sparkles"></i> Polos</div>
+            <div class="card-actions">
+              <span class="price">25k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Polos', '25k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="nail">
+            <div class="left"><i class="fas fa-star"></i> Glitter</div>
+            <div class="card-actions">
+              <span class="price">35k – 45k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Glitter', '35k – 45k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="nail">
+            <div class="left"><i class="fas fa-eye"></i> Cat Eye 🔥</div>
+            <div class="card-actions">
+              <span class="price">45k – 55k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Cat Eye', '45k – 55k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="nail">
+            <div class="left"><i class="fas fa-paint-brush"></i> Motif</div>
+            <div class="card-actions">
+              <span class="price">50k – 60k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Motif', '50k – 60k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="extension">
+            <div class="left"><i class="fas fa-plus-circle"></i> Extension Polos</div>
+            <div class="card-actions">
+              <span class="price">50k – 60k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Extension Polos', '50k – 60k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="extension">
+            <div class="left"><i class="fas fa-star"></i> Extension Glitter</div>
+            <div class="card-actions">
+              <span class="price">65k – 75k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Extension Glitter', '65k – 75k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="extension">
+            <div class="left"><i class="fas fa-eye"></i> Extension Cat Eye</div>
+            <div class="card-actions">
+              <span class="price">70k – 80k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Extension Cat Eye', '70k – 80k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="extension">
+            <div class="left"><i class="fas fa-gem"></i> Extension Motif</div>
+            <div class="card-actions">
+              <span class="price">80k – 90k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Extension Motif', '80k – 90k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="foot">
+            <div class="left"><i class="fas fa-shoe-prints"></i> Kaki Polos</div>
+            <div class="card-actions">
+              <span class="price">30k – 40k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Kaki Polos', '30k – 40k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="foot">
+            <div class="left"><i class="fas fa-star"></i> Kaki Glitter</div>
+            <div class="card-actions">
+              <span class="price">40k – 50k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Kaki Glitter', '40k – 50k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="foot">
+            <div class="left"><i class="fas fa-eye"></i> Kaki Cat Eye</div>
+            <div class="card-actions">
+              <span class="price">50k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Kaki Cat Eye', '50k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="foot">
+            <div class="left"><i class="fas fa-paint-brush"></i> Kaki Motif</div>
+            <div class="card-actions">
+              <span class="price">50k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Kaki Motif', '50k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="care">
+            <div class="left"><i class="fas fa-gem"></i> Charms</div>
+            <div class="card-actions">
+              <span class="price">5k+</span>
+              <button class="mini-btn mini-book" onclick="bookService('Charms', '5k+')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="care">
+            <div class="left"><i class="fas fa-cube"></i> 3D Nail</div>
+            <div class="card-actions">
+              <span class="price">10k+</span>
+              <button class="mini-btn mini-book" onclick="bookService('3D Nail', '10k+')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="care">
+            <div class="left"><i class="fas fa-eraser"></i> Remove Gel</div>
+            <div class="card-actions">
+              <span class="price">10k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Remove Gel', '10k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="care">
+            <div class="left"><i class="fas fa-scissors"></i> Remove Extension</div>
+            <div class="card-actions">
+              <span class="price">10k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Remove Extension', '10k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="care">
+            <div class="left"><i class="fas fa-hand-holding-heart"></i> Manicure</div>
+            <div class="card-actions">
+              <span class="price">15k – 25k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Manicure', '15k – 25k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+
+          <div class="card price-item" data-cat="care">
+            <div class="left"><i class="fas fa-spa"></i> Pedicure</div>
+            <div class="card-actions">
+              <span class="price">20k – 30k</span>
+              <button class="mini-btn mini-book" onclick="bookService('Pedicure', '20k – 30k')"><i class="fa-brands fa-whatsapp"></i> Booking</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="page" id="faq">
+        <div class="section-head">
+          <div>
+            <h3>FAQ</h3>
+          </div>
+          <p>Bagian ini dibuat agar pengunjung langsung paham tanpa harus tanya satu-satu.</p>
+        </div>
+
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q">
+              <span><i class="fa-solid fa-circle-question"></i> Apakah harus booking dulu?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-a">
+              Iya, sangat disarankan booking dulu lewat WhatsApp supaya jadwalnya aman dan tidak bentrok dengan customer lain.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span><i class="fa-solid fa-circle-question"></i> Berapa lama proses pengerjaannya?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-a">
+              Lama pengerjaan tergantung layanan yang dipilih. Untuk desain sederhana biasanya lebih cepat, sedangkan motif atau extension bisa memakan waktu lebih lama.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span><i class="fa-solid fa-circle-question"></i> Bisa request model sendiri?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-a">
+              Bisa. Kamu boleh kirim contoh model yang diinginkan lewat WhatsApp, lalu akan disesuaikan dengan layanan dan harga yang cocok.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span><i class="fa-solid fa-circle-question"></i> Apakah ada biaya tambahan?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-a">
+              Ada kemungkinan biaya tambahan untuk aksesoris, charms, 3D nail, atau desain yang lebih detail. Biasanya akan diinformasikan sebelum pengerjaan.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span><i class="fa-solid fa-circle-question"></i> Lokasinya di mana?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-a">
+              Klik menu Contact untuk melihat WhatsApp, Instagram, dan lokasi. Kamu juga bisa langsung buka peta dari sana.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="page" id="contact">
+        <div class="section-head">
+          <div>
+            <h3>Contact</h3>
+          </div>
+          <p>Hubungi langsung untuk booking, tanya harga, atau lihat lokasi.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-box">
+            <h4>Informasi Kontak</h4>
+            <div class="contact-list">
+              <div class="contact-card" onclick="window.open('https://wa.me/6282185746962','_blank','noopener,noreferrer')">
+                <div class="label"><i class="fab fa-whatsapp"></i> WhatsApp</div>
+                <div class="value">Chat sekarang</div>
+              </div>
+
+              <div class="contact-card" onclick="window.open('https://instagram.com/lnailart04','_blank','noopener,noreferrer')">
+                <div class="label"><i class="fab fa-instagram"></i> Instagram</div>
+                <div class="value">@lnailart04</div>
+              </div>
+
+              <div class="contact-card" onclick="window.open('https://maps.app.goo.gl/Fi7RzNsvrCpCRVVG9','_blank','noopener,noreferrer')">
+                <div class="label"><i class="fas fa-location-dot"></i> Lokasi</div>
+                <div class="value">Lihat di Maps</div>
+              </div>
+
+              <div class="contact-card" onclick="bookService('Konsultasi', 'Gratis')">
+                <div class="label"><i class="fa-solid fa-comment-dots"></i> Konsultasi</div>
+                <div class="value">Tanya dulu sebelum booking</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-preview" onclick="window.open('https://maps.app.goo.gl/Fi7RzNsvrCpCRVVG9','_blank','noopener,noreferrer')" role="button" aria-label="Buka lokasi">
+            <div class="pill"><i class="fa-solid fa-location-dot"></i> Klik untuk buka lokasi</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© 2026 Lina Nail Art</footer>
+  </div>
+
+<script>
+const WA_NUMBER = "6282185746962";
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav-btn, .nav-link");
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+const navbar = document.getElementById("navbar");
+
+function openPage(pageId){
+  pages.forEach(page => {
+    page.classList.remove("active");
+    if(page.id === pageId){
+      page.classList.add("active");
+    }
+  });
+
+  navButtons.forEach(btn => {
+    if (btn.dataset.page) {
+      btn.classList.toggle("active", btn.dataset.page === pageId);
+    }
+  });
+
+  if (window.innerWidth <= 768) {
+    menu.classList.remove("show");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  history.replaceState(null, "", "#" + pageId);
+}
+
+// FIX: convert NodeList ke array
+const initialPage = (location.hash || "#home").replace("#", "");
+const pageExists = Array.from(pages).some(p => p.id === initialPage);
+openPage(pageExists ? initialPage : "home");
+
+// NAV CLICK FIX (lebih aman)
+navButtons.forEach(btn => {
+  btn.addEventListener("click", function(){
+    const page = this.dataset.page;
+    if(page){
+      openPage(page);
+    }
+  });
+});
+
+menuToggle.addEventListener("click", () => {
+  menu.classList.toggle("show");
+  menuToggle.innerHTML = menu.classList.contains("show")
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("shrink", window.scrollY > 50);
+});
+
+function bookService(service, price){
+  const text = `Halo kak, saya mau booking layanan ${service} (${price}).`;
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank");
+}
+
+// FAQ
+document.querySelectorAll(".faq-item").forEach(item => {
+  const btn = item.querySelector(".faq-q");
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+    item.classList.toggle("open");
+  });
+});
+
+// FILTER
+const chips = document.querySelectorAll(".chip");
+const priceItems = document.querySelectorAll(".price-item");
+
+function applyFilter(filter){
+  priceItems.forEach(item => {
+    item.style.display = (filter === "all" || item.dataset.cat === filter)
+      ? "flex"
+      : "none";
+  });
+
+  chips.forEach(chip => {
+    chip.classList.toggle("active", chip.dataset.filter === filter);
+  });
+}
+
+chips.forEach(chip => {
+  chip.addEventListener("click", () => {
+    applyFilter(chip.dataset.filter);
+  });
+});
+
+// Klik luar menu
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+    menu.classList.remove("show");
+  }
+});
+</script>
+</body>
+</html>
